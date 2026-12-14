@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RehaMotion Bloom</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Mukta:wght@400;600&family=Baloo+Tammudu+2:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--sky:#dcebf7;--water:#1d6f78;--ink:#132a4f;--petal:#e2487d;--petal-light:#f48fb0;--pollen:#ffc233;--leaf:#2b8a57;--white:#fff}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{background:var(--sky);color:var(--ink);font:400 1.0625rem/1.45 Mukta,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--sky);color:var(--ink);font:400 1.0625rem/1.45 Mukta,'Baloo Tammudu 2',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 main{max-width:460px;margin:0 auto;height:100dvh;min-height:600px;display:flex;flex-direction:column;position:relative;overflow:hidden}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px 0}
 #mute{width:auto;margin:0;padding:4px 14px;font-size:.95rem;background:var(--white);color:var(--ink)}
@@ -26,17 +26,20 @@ summary{margin-top:12px;font-weight:600;cursor:pointer}
 .fly{transition:transform 1.4s cubic-bezier(.3,.6,.3,1)}
 .wings{animation:flap .45s ease-in-out infinite alternate}
 @keyframes flap{to{transform:scaleX(.45)}}
-header strong{font:700 1.3rem 'Baloo 2',system-ui,sans-serif}
+.langs{display:flex;gap:8px;margin-bottom:10px}
+.langs button{margin:0;padding:5px 8px;font-size:.95rem;background:var(--sky);color:var(--ink)}
+.langs button[aria-pressed=true]{background:var(--ink);color:var(--white)}
+header strong{font:700 1.3rem 'Baloo 2','Baloo Tammudu 2',system-ui,sans-serif}
 header span{font-size:.9rem}
 .stage{flex:1;min-height:170px;position:relative;overflow:hidden}
 #pond{position:absolute;inset:0;width:100%;height:100%}
 #cam{position:absolute;top:10px;right:16px;width:104px;aspect-ratio:3/4;border-radius:14px;overflow:hidden;border:3px solid var(--white);background:var(--ink)}
 #cam video,#cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
 .sheet{background:var(--white);padding:20px 20px calc(20px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;max-height:74%;overflow-y:auto}
-h1,h2{font-family:'Baloo 2',system-ui,sans-serif;font-weight:700;line-height:1.15}
+h1,h2{font-family:'Baloo 2','Baloo Tammudu 2',system-ui,sans-serif;font-weight:700;line-height:1.15}
 h1{font-size:1.75rem;margin-bottom:6px}
 h2{font-size:1.5rem;margin-bottom:4px}
-button{font:600 1.15rem 'Baloo 2',system-ui,sans-serif;width:100%;border:0;border-radius:999px;padding:13px 18px;margin-top:14px;background:var(--ink);color:var(--white);cursor:pointer}
+button{font:600 1.15rem 'Baloo 2','Baloo Tammudu 2',system-ui,sans-serif;width:100%;border:0;border-radius:999px;padding:13px 18px;margin-top:14px;background:var(--ink);color:var(--white);cursor:pointer}
 button.quiet{background:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding:8px;margin-top:6px;font-size:1rem}
 button:focus-visible,input:focus-visible{outline:3px solid var(--petal);outline-offset:3px}
 .small{font-size:.92rem;margin-top:10px}
@@ -51,7 +54,7 @@ dd{font-weight:600;text-align:right}
 table{width:100%;border-collapse:collapse;margin-top:6px;font-size:.95rem}
 th,td{text-align:left;padding:5px 0}
 th{font-weight:600}
-h3{font:700 1.1rem 'Baloo 2',system-ui,sans-serif;margin-top:18px}
+h3{font:700 1.1rem 'Baloo 2','Baloo Tammudu 2',system-ui,sans-serif;margin-top:18px}
 .ghost{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:5 7;opacity:.55}
 .pop{animation:pop .5s ease-out both;transform-box:fill-box;transform-origin:center}
 @keyframes pop{from{transform:scale(0)}70%{transform:scale(1.25)}to{transform:scale(1)}}
@@ -77,19 +80,26 @@ h3{font:700 1.1rem 'Baloo 2',system-ui,sans-serif;margin-top:18px}
   </div>
 
   <section class="sheet" id="start">
-    <h1>Your hand makes the lotus bloom</h1>
+    <div class="langs" role="group" aria-label="Language">
+      <button data-lang="en">English</button><button data-lang="hi">हिन्दी</button><button data-lang="te">తెలుగు</button>
+    </div>
+    <h1 data-i18n="h1">Your hand makes the lotus bloom</h1>
     <ol class="how">
-      <li><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="30" y="8" width="40" height="72" rx="8" fill="#132a4f"/><rect x="35" y="16" width="30" height="54" fill="#dcebf7"/><circle cx="50" cy="44" r="11" fill="#e2487d"/><path d="M22 90H78" class="hand" stroke-width="7"/></svg>Stand the phone up</li>
-      <li><svg viewBox="0 0 100 100" data-curl="0" aria-hidden="true"></svg>Make a fist</li>
-      <li><svg viewBox="0 0 100 100" data-curl="1" aria-hidden="true"></svg>Open wide and it blooms</li>
+      <li><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="30" y="8" width="40" height="72" rx="8" fill="#132a4f"/><rect x="35" y="16" width="30" height="54" fill="#dcebf7"/><circle cx="50" cy="44" r="11" fill="#e2487d"/><path d="M22 90H78" class="hand" stroke-width="7"/></svg><span data-i18n="step1">Stand the phone up</span></li>
+      <li><svg viewBox="0 0 100 100" data-curl="0" aria-hidden="true"></svg><span data-i18n="step2">Make a fist</span></li>
+      <li><svg viewBox="0 0 100 100" data-curl="1" aria-hidden="true"></svg><span data-i18n="step3">Open wide and it blooms</span></li>
     </ol>
-    <p class="small">Each bloom brings a butterfly and lifts the sun. Can you get all 10?</p>
-    <button id="startCam">Start with camera</button>
-    <button id="startTouch" class="quiet">Try it without a camera</button>
+    <p class="small" data-i18n="tagline">Each bloom brings a butterfly and lifts the sun. Can you get all 10?</p>
+    <button id="startCam" data-i18n="start">Start with camera</button>
+    <button id="startTouch" class="quiet" data-i18n="touch">Try it without a camera</button>
     <details>
       <summary>Therapist settings</summary>
       <label for="limit">Highest target: <output id="limitOut">90</output>% of the measured range</label>
       <input id="limit" type="range" min="50" max="100" step="5" value="90">
+      <p class="small">Or show the goal: hold your hand at the position the child should work towards. The game builds up to it and never goes past it.</p>
+      <button id="goalBtn" class="quiet">Show the goal with your hand</button>
+      <p class="small" id="goalState" role="status"></p>
+      <button id="goalClear" class="quiet" hidden>Remove saved goal</button>
     </details>
     <p class="small" id="note">Video is processed on this device. It is not saved or uploaded.</p>
   </section>
@@ -176,13 +186,71 @@ const stepHands = [...document.querySelectorAll('[data-curl]')].map(el => ({ dra
 const coachHand = makeHand($('coachHand'));
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* ---------- languages ---------- */
+const T = {
+  en: { code: 'en-IN', h1: 'Your hand makes the lotus bloom', step1: 'Stand the phone up', step2: 'Make a fist', step3: 'Open wide and it blooms',
+    tagline: 'Each bloom brings a butterfly and lifts the sun. Can you get all 10?', start: 'Start with camera', touch: 'Try it without a camera', ready: 'Get ready',
+    calFist: 'First, make a fist', calOpen: 'Now open your hand wide', cal1: 'Setup 1 of 2. Palm facing the camera.', cal2: 'Setup 2 of 2. Only as far as feels comfortable.', hold: 'Hold it there…',
+    lost: 'Show me your hand', paused: 'Hold it in front of the camera. The game is paused.',
+    fist: 'Make a fist', closes: 'This closes the lotus.', count: n => `${n} bloomed so far`,
+    open: 'Open your hand wide!', reach: (a, b) => `Reach the dotted petals. Try ${a} of ${b}`,
+    bloomed: 'It bloomed!', flies: n => n === 1 ? 'A butterfly came to see.' : `${n} butterflies are here.`,
+    good: 'Good try', rest: 'Rest a moment.', sum: n => `${n} ${n === 1 ? 'flower' : 'flowers'} bloomed`, well: 'Well done!' },
+  hi: { code: 'hi-IN', h1: 'आपके हाथ से कमल खिलता है', step1: 'फ़ोन को खड़ा रखें', step2: 'मुट्ठी बंद करें', step3: 'हाथ पूरा खोलें, फूल खिलेगा',
+    tagline: 'हर फूल के साथ एक तितली आती है और सूरज ऊपर उठता है। क्या आप सभी 10 खिला सकते हैं?', start: 'कैमरा के साथ शुरू करें', touch: 'बिना कैमरा के आज़माएँ', ready: 'तैयार हो जाइए',
+    calFist: 'पहले मुट्ठी बंद करें', calOpen: 'अब हाथ पूरा खोलें', cal1: 'तैयारी 1 / 2. हथेली कैमरा की ओर रखें।', cal2: 'तैयारी 2 / 2. जितना आराम से हो सके।', hold: 'ऐसे ही रोकें…',
+    lost: 'अपना हाथ दिखाएँ', paused: 'हाथ कैमरा के सामने रखें। खेल रुका हुआ है।',
+    fist: 'मुट्ठी बंद करें', closes: 'इससे कमल बंद होता है।', count: n => `अब तक ${n} फूल खिले`,
+    open: 'हाथ पूरा खोलें!', reach: (a, b) => `बिंदुओं वाली पंखुड़ियों तक पहुँचें। कोशिश ${a} / ${b}`,
+    bloomed: 'फूल खिल गया!', flies: n => n === 1 ? 'एक तितली देखने आई।' : `${n} तितलियाँ आ गईं।`,
+    good: 'अच्छी कोशिश', rest: 'थोड़ा आराम करें।', sum: n => `${n} फूल खिले`, well: 'शाबाश!' },
+  te: { code: 'te-IN', h1: 'మీ చేతితో తామర పువ్వు వికసిస్తుంది', step1: 'ఫోన్‌ను నిలబెట్టండి', step2: 'పిడికిలి బిగించండి', step3: 'చేయి పూర్తిగా తెరవండి, పువ్వు వికసిస్తుంది',
+    tagline: 'ప్రతి పువ్వుతో ఒక సీతాకోకచిలుక వస్తుంది, సూర్యుడు పైకి వస్తాడు. మొత్తం 10 పూయించగలరా?', start: 'కెమెరాతో మొదలుపెట్టండి', touch: 'కెమెరా లేకుండా ప్రయత్నించండి', ready: 'సిద్ధంగా ఉండండి',
+    calFist: 'ముందు పిడికిలి బిగించండి', calOpen: 'ఇప్పుడు చేయి పూర్తిగా తెరవండి', cal1: 'సెటప్ 1 / 2. అరచేయి కెమెరా వైపు ఉంచండి.', cal2: 'సెటప్ 2 / 2. మీకు సౌకర్యంగా ఉన్నంత వరకే.', hold: 'అలాగే పట్టుకోండి…',
+    lost: 'మీ చేయి చూపించండి', paused: 'చేయి కెమెరా ముందు ఉంచండి. ఆట ఆగింది.',
+    fist: 'పిడికిలి బిగించండి', closes: 'దీనితో తామర మూసుకుంటుంది.', count: n => `ఇప్పటివరకు ${n} పూలు వికసించాయి`,
+    open: 'చేయి పూర్తిగా తెరవండి!', reach: (a, b) => `చుక్కల రేకుల వరకు చేరండి. ప్రయత్నం ${a} / ${b}`,
+    bloomed: 'పువ్వు వికసించింది!', flies: n => n === 1 ? 'ఒక సీతాకోకచిలుక చూడటానికి వచ్చింది.' : `${n} సీతాకోకచిలుకలు వచ్చాయి.`,
+    good: 'మంచి ప్రయత్నం', rest: 'కొంచెం విశ్రాంతి తీసుకోండి.', sum: n => `${n} పూలు వికసించాయి`, well: 'శభాష్!' }
+};
+let lang = 'en';
+try { if (T[localStorage.getItem('rehamotion.lang')]) lang = localStorage.getItem('rehamotion.lang'); } catch {}
+function setLang(code) {
+  lang = code;
+  try { localStorage.setItem('rehamotion.lang', code); } catch {}
+  document.documentElement.lang = code;
+  document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = T[lang][el.dataset.i18n]);
+  document.querySelectorAll('[data-lang]').forEach(el => el.setAttribute('aria-pressed', el.dataset.lang === lang));
+}
+
+/* ---------- therapist's demonstrated goal ---------- */
+const GOAL = 'rehamotion.goal';
+let goalRaw = 0, ceiling = .9;
+try { goalRaw = +localStorage.getItem(GOAL) || 0; } catch {}
+function showGoal(text) {
+  $('goalState').textContent = text ?? (goalRaw ? 'A goal is saved on this phone.' : '');
+  $('goalClear').hidden = !goalRaw;
+}
+function captureGoal(now) {
+  const t = now - phaseStart;
+  say('Show the goal position', t < 2000 ? 'Physiotherapist: hold your hand how the child should reach.' : `Hold still… ${Math.max(1, Math.ceil((5000 - t) / 1000))}`);
+  if (raw != null && t > 2000) samples.push(raw);
+  if (t < 5000) return;
+  if (samples.length < 10) return setPhase('goal', now);
+  goalRaw = +median(samples).toFixed(3);
+  try { localStorage.setItem(GOAL, goalRaw); } catch {}
+  reset();
+  showGoal('Goal saved. The game will build up to it.');
+}
+
 /* ---------- sound and voice ---------- */
 let muted = false, audio;
 function speak(text) {
   if (muted || !window.speechSynthesis) return;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'en-IN'; u.rate = .95;
+  u.lang = T[lang].code; u.rate = .95;
+  u.voice = speechSynthesis.getVoices().find(v => v.lang.replace('_', '-') === u.lang) || null;
   speechSynthesis.speak(u);
 }
 function chime(n) {
@@ -228,9 +296,9 @@ function say(title, sub = '') {
 function setPhase(p, now = performance.now()) { phase = p; phaseStart = now; samples = []; holdStart = 0; }
 
 /* ---------- camera ---------- */
-async function startCamera() {
-  $('startCam').disabled = true;
-  $('startCam').textContent = 'Loading hand tracking…';
+async function startCamera(forGoal) {
+  $('startCam').disabled = $('goalBtn').disabled = true;
+  $('startCam').textContent = 'Loading…';
   try {
     stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 640, height: 480 }, audio: false });
     $('video').srcObject = stream;
@@ -245,15 +313,17 @@ async function startCamera() {
     $('cam').hidden = false;
     $('sim').hidden = true;
     $('tag').textContent = '';
-    begin();
+    if (forGoal) { show('play'); $('mark').hidden = true; drawGhost(null); setPhase('goal'); }
+    else begin();
   } catch (e) {
     stopCamera();
+    if (forGoal) showGoal('The camera could not start. Check camera access and try again.');
     $('note').textContent = e.name === 'NotAllowedError'
       ? 'Camera access is blocked. Allow it in your browser settings, then tap Start again.'
       : 'Hand tracking could not start. Check your connection and open this page over https, or try it without a camera.';
   } finally {
-    $('startCam').disabled = false;
-    $('startCam').textContent = 'Start with camera';
+    $('startCam').disabled = $('goalBtn').disabled = false;
+    $('startCam').textContent = T[lang].start;
   }
 }
 function stopCamera() { stream?.getTracks().forEach(t => t.stop()); stream = null; $('cam').hidden = true; }
@@ -289,6 +359,8 @@ function begin() {
 }
 function startRound() {
   attempts = hits = 0; speeds = []; peaks = []; lostAt = null;
+  ceiling = mode === 'camera' && goalRaw ? clamp((goalRaw - cal.closed) / (cal.open - cal.closed), .3, limit) : limit;
+  target = Math.min(target, ceiling);
   clearPond();
   $('mark').hidden = false;
   show('play');
@@ -298,8 +370,8 @@ function startRound() {
 function calibrate(now) {
   const closing = phase === 'calClosed';
   const t = now - phaseStart;
-  say(closing ? 'First, make a fist' : 'Now open your hand wide',
-      t < 1200 ? (closing ? 'Setup 1 of 2. Palm facing the camera.' : 'Setup 2 of 2. Only as far as feels comfortable.') : `Hold it there… ${Math.max(1, Math.ceil((CALIB_MS - t) / 1000))}`);
+  say(closing ? T[lang].calFist : T[lang].calOpen,
+      t < 1200 ? (closing ? T[lang].cal1 : T[lang].cal2) : `${T[lang].hold} ${Math.max(1, Math.ceil((CALIB_MS - t) / 1000))}`);
   if (raw != null && t > 1200) samples.push(raw);
   if (t < CALIB_MS) return;
   if (samples.length < 10) return setPhase(phase, now);
@@ -312,16 +384,16 @@ function calibrate(now) {
 function play(now, value) {
   if (mode === 'camera' && now - lastSeen > 600) {
     lostAt ??= now;
-    return say('Show me your hand', 'Hold it in front of the camera. The game is paused.');
+    return say(T[lang].lost, T[lang].paused);
   }
   if (lostAt != null) { phaseStart += now - lostAt; lostAt = null; holdStart = 0; moveStart = null; }
 
   const closedZone = target * .35;
   if (phase === 'close') {
-    say('Make a fist', attempts ? `${hits} bloomed so far` : 'This closes the lotus.');
+    say(T[lang].fist, attempts ? T[lang].count(hits) : T[lang].closes);
     if (value <= closedZone) { setPhase('open', now); peak = 0; moveStart = null; }
   } else if (phase === 'open') {
-    say('Open your hand wide!', holdStart ? 'Hold it there…' : `Reach the dotted petals. Try ${attempts + 1} of ${ROUND}`);
+    say(T[lang].open, holdStart ? T[lang].hold : T[lang].reach(attempts + 1, ROUND));
     peak = Math.max(peak, value);
     if (moveStart == null && value > closedZone + .05) moveStart = { t: now, v: value };
     if (value >= target) {
@@ -340,8 +412,8 @@ function finishTry(success, now) {
     addButterfly(hits); chime(hits); addBud(hits++); raiseSun(hits);
     const seconds = (holdStart - (moveStart?.t ?? phaseStart)) / 1000;
     if (moveStart && target - moveStart.v > .1 && seconds > .15) speeds.push(Math.max(0, target - moveStart.v) * 100 / seconds);
-    say('It bloomed!', hits === 1 ? 'A butterfly came to see.' : `${hits} butterflies are here.`);
-  } else say('Good try', 'Rest a moment.');
+    say(T[lang].bloomed, T[lang].flies(hits));
+  } else say(T[lang].good, T[lang].rest);
   setPhase('cheer', now);
 }
 
@@ -353,7 +425,7 @@ function finishRound() {
   if (!attempts) return reset();
   setPhase('done');
   const used = target, full = attempts === ROUND;
-  if (full && hits >= 8) target = Math.min(limit, target + .1);
+  if (full && hits >= 8) target = Math.min(ceiling, target + .1);
   else if (full && hits <= 4) target = Math.max(.3, target - .1);
   const pct = v => Math.round(v * 100) + '%';
   const tired = speeds.length >= 6 && mean(speeds.slice(-3)) < mean(speeds.slice(0, 3)) * .6;
@@ -365,8 +437,9 @@ function finishRound() {
     : `Target stays at ${pct(target)}.`;
   const rows = [['Flowers bloomed', `${hits} of ${attempts}`], ['Target this round', pct(used)],
     ['Widest opening', pct(Math.max(...peaks))], ['Opening speed', speed]];
+  if (mode === 'camera' && goalRaw) rows.push(["Therapist's goal, capped", pct(ceiling)]);
 
-  $('sumTitle').textContent = `${hits} ${hits === 1 ? 'flower' : 'flowers'} bloomed`;
+  $('sumTitle').textContent = T[lang].sum(hits);
   $('sumNext').textContent = next + (tired ? ' Movements slowed down, so take a break first.' : '');
   $('stats').replaceChildren(...rows.flatMap(([k, v]) => {
     const dt = document.createElement('dt'), dd = document.createElement('dd');
@@ -386,7 +459,7 @@ function finishRound() {
       '</table><p class="small">Hand range is fingertip travel compared with palm length.</p>';
   }
   drawGhost(null);
-  speak(hits ? `Well done! ${$('sumTitle').textContent}` : 'Good try!');
+  speak(hits ? `${T[lang].well} ${T[lang].sum(hits)}` : T[lang].good);
   show('summary');
 }
 function reset() {
@@ -401,14 +474,14 @@ function frame(now) {
   // demo hands: each step shows its own pose, gently moving toward it
   const beat = still ? 1 : clamp(Math.sin(now / 550) * 1.6 + .5, 0, 1);
   stepHands.forEach(h => h.draw(h.open ? beat : 1 - beat));
-  const wantOpen = phase === 'calOpen' || phase === 'open' || phase === 'cheer';
+  const wantOpen = phase === 'calOpen' || phase === 'open' || phase === 'cheer' || phase === 'goal';
   coachHand(holdStart || phase === 'cheer' ? 1 : wantOpen ? .4 + .6 * beat : .6 * (1 - beat));
-  const held = holdStart ? clamp((now - holdStart) / HOLD_MS, 0, 1) : phase.startsWith('cal') ? clamp((now - phaseStart - 1200) / (CALIB_MS - 1200), 0, 1) : phase === 'cheer' ? 1 : 0;
+  const held = holdStart ? clamp((now - holdStart) / HOLD_MS, 0, 1) : phase.startsWith('cal') ? clamp((now - phaseStart - 1200) / (CALIB_MS - 1200), 0, 1) : phase === 'goal' ? clamp((now - phaseStart - 2000) / 3000, 0, 1) : phase === 'cheer' ? 1 : 0;
   $('hold').style.strokeDashoffset = 100 - held * 100;
   if (mode === 'camera' && phase !== 'idle') readHand(now);
   if (phase === 'idle') return drawFlower(.55 + .2 * (matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : Math.sin(now / 1400)));
 
-  const calibrating = phase.startsWith('cal');
+  const calibrating = phase.startsWith('cal') || phase === 'goal';
   let value = null;
   if (mode === 'touch') value = $('simRange').value / 100;
   else if (raw != null) value = calibrating ? clamp((raw - 1) / .9, 0, 1) : clamp((raw - cal.closed) / (cal.open - cal.closed), 0, 1.2);
@@ -417,6 +490,7 @@ function frame(now) {
   $('fill').style.width = clamp(shown, 0, 1) * 100 + '%';
 
   if (phase === 'done') return;
+  if (phase === 'goal') return captureGoal(now);
   if (calibrating) return calibrate(now);
   drawGhost(target);
   $('mark').style.left = target * 100 + '%';
@@ -424,7 +498,10 @@ function frame(now) {
 }
 
 $('limit').oninput = e => $('limitOut').textContent = e.target.value;
-$('startCam').onclick = () => { wakeAudio(); speak('Get ready'); startCamera(); };
+$('startCam').onclick = () => { wakeAudio(); speak(T[lang].ready); startCamera(false); };
+$('goalBtn').onclick = () => { wakeAudio(); startCamera(true); };
+$('goalClear').onclick = () => { goalRaw = 0; try { localStorage.removeItem(GOAL); } catch {} showGoal(); };
+document.querySelectorAll('[data-lang]').forEach(el => el.onclick = () => setLang(el.dataset.lang));
 $('mute').onclick = () => {
   muted = !muted;
   $('mute').textContent = muted ? 'Sound off' : 'Sound on';
@@ -438,7 +515,7 @@ $('startTouch').onclick = () => {
   $('tag').textContent = 'Touch demo, no camera';
   begin();
 };
-$('stop').onclick = () => phase.startsWith('cal') ? reset() : finishRound();
+$('stop').onclick = () => phase.startsWith('cal') || phase === 'goal' ? reset() : finishRound();
 $('again').onclick = () => { wakeAudio(); startRound(); };
 $('recal').onclick = reset;
 $('copy').onclick = async () => {
@@ -446,6 +523,8 @@ $('copy').onclick = async () => {
   catch { $('copy').textContent = 'Could not copy. Take a screenshot instead.'; }
   setTimeout(() => $('copy').textContent = 'Copy summary for the physiotherapist', 2500);
 };
+setLang(lang);
+showGoal();
 requestAnimationFrame(frame);
 </script>
 </body>
