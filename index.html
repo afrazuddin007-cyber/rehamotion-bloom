@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RehaMotion Bloom</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#dcebf7;--water:#1d6f78;--ink:#132a4f;--petal:#e2487d;--petal-light:#f48fb0;--pollen:#ffc233;--leaf:#2b8a57;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--sky);color:var(--ink);font:400 1.0625rem/1.45 Mukta,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:460px;margin:0 auto;height:100dvh;min-height:600px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px 0}
+#mute{width:auto;margin:0;padding:4px 14px;font-size:.95rem;background:var(--white);color:var(--ink)}
+.how{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;text-align:center;font-size:.95rem;line-height:1.3}
+.how svg{width:100%;height:72px;display:block;margin-bottom:4px}
+summary{margin-top:12px;font-weight:600;cursor:pointer}
+.coach{display:flex;gap:14px;align-items:center}
+.coach>svg{width:92px;height:92px;flex:none}
+#hold{fill:none;stroke:var(--leaf);stroke-width:7;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100}
+.hand{stroke:var(--ink);stroke-linecap:round;fill:none}
+#sun{transition:transform 1s ease-out}
+.fly{transition:transform 1.4s cubic-bezier(.3,.6,.3,1)}
+.wings{animation:flap .45s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleX(.45)}}
+header strong{font:700 1.3rem 'Baloo 2',system-ui,sans-serif}
+header span{font-size:.9rem}
+.stage{flex:1;min-height:170px;position:relative;overflow:hidden}
+#pond{position:absolute;inset:0;width:100%;height:100%}
+#cam{position:absolute;top:10px;right:16px;width:104px;aspect-ratio:3/4;border-radius:14px;overflow:hidden;border:3px solid var(--white);background:var(--ink)}
+#cam video,#cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.sheet{background:var(--white);padding:20px 20px calc(20px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;max-height:74%;overflow-y:auto}
+h1,h2{font-family:'Baloo 2',system-ui,sans-serif;font-weight:700;line-height:1.15}
+h1{font-size:1.75rem;margin-bottom:6px}
+h2{font-size:1.5rem;margin-bottom:4px}
+button{font:600 1.15rem 'Baloo 2',system-ui,sans-serif;width:100%;border:0;border-radius:999px;padding:13px 18px;margin-top:14px;background:var(--ink);color:var(--white);cursor:pointer}
+button.quiet{background:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding:8px;margin-top:6px;font-size:1rem}
+button:focus-visible,input:focus-visible{outline:3px solid var(--petal);outline-offset:3px}
+.small{font-size:.92rem;margin-top:10px}
+label{display:block;margin-top:14px;font-weight:600}
+input[type=range]{width:100%;height:36px;accent-color:var(--petal)}
+.bar{height:12px;background:var(--sky);border-radius:9px;margin-top:14px;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--petal);border-radius:9px}
+.bar b{position:absolute;top:-5px;width:4px;height:22px;background:var(--ink);border-radius:2px;margin-left:-2px}
+dl{display:grid;grid-template-columns:1fr auto;gap:0 16px;margin-top:10px}
+dt,dd{padding:7px 0;border-bottom:1px solid var(--sky)}
+dd{font-weight:600;text-align:right}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-size:.95rem}
+th,td{text-align:left;padding:5px 0}
+th{font-weight:600}
+h3{font:700 1.1rem 'Baloo 2',system-ui,sans-serif;margin-top:18px}
+.ghost{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:5 7;opacity:.55}
+.pop{animation:pop .5s ease-out both;transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{transform:scale(0)}70%{transform:scale(1.25)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.pop,.wings{animation:none}.fly,#sun{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <header><strong>RehaMotion Bloom</strong><button id="mute" aria-pressed="false">Sound on</button></header>
+
+  <div class="stage">
+    <svg id="pond" viewBox="0 0 400 420" preserveAspectRatio="xMidYMax meet" overflow="visible" role="img" aria-label="A lotus that opens as the hand opens">
+      <circle id="sun" cx="66" cy="362" r="34" fill="#ffc233"/>
+      <path d="M-800 322 H0 Q100 306 200 320 T400 316 H1200 V900 H-800Z" fill="#1d6f78"/>
+      <ellipse cx="200" cy="330" rx="150" ry="24" fill="#2b8a57"/>
+      <path d="M200 330 L352 321 L340 342Z" fill="#1d6f78"/>
+      <g id="ghost"></g>
+      <g id="flower"></g>
+      <g id="buds"></g>
+      <g id="flies"></g>
+    </svg>
+    <div id="cam" hidden><video id="video" playsinline muted></video><canvas id="dots"></canvas></div>
+  </div>
+
+  <section class="sheet" id="start">
+    <h1>Your hand makes the lotus bloom</h1>
+    <ol class="how">
+      <li><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="30" y="8" width="40" height="72" rx="8" fill="#132a4f"/><rect x="35" y="16" width="30" height="54" fill="#dcebf7"/><circle cx="50" cy="44" r="11" fill="#e2487d"/><path d="M22 90H78" class="hand" stroke-width="7"/></svg>Stand the phone up</li>
+      <li><svg viewBox="0 0 100 100" data-curl="0" aria-hidden="true"></svg>Make a fist</li>
+      <li><svg viewBox="0 0 100 100" data-curl="1" aria-hidden="true"></svg>Open wide and it blooms</li>
+    </ol>
+    <p class="small">Each bloom brings a butterfly and lifts the sun. Can you get all 10?</p>
+    <button id="startCam">Start with camera</button>
+    <button id="startTouch" class="quiet">Try it without a camera</button>
+    <details>
+      <summary>Therapist settings</summary>
+      <label for="limit">Highest target: <output id="limitOut">90</output>% of the measured range</label>
+      <input id="limit" type="range" min="50" max="100" step="5" value="90">
+    </details>
+    <p class="small" id="note">Video is processed on this device. It is not saved or uploaded.</p>
+  </section>
+
+  <section class="sheet" id="play" hidden>
+    <p id="tag" class="small" style="margin:0 0 8px"></p>
+    <div class="coach">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#dcebf7"/><circle id="hold" cx="50" cy="50" r="46" pathLength="100" transform="rotate(-90 50 50)"/><g id="coachHand" transform="translate(10 8) scale(.8)"></g></svg>
+      <div aria-live="polite"><h2 id="say"></h2><p id="sub"></p></div>
+    </div>
+    <div class="bar" role="presentation"><i id="fill"></i><b id="mark"></b></div>
+    <div id="sim" hidden><label for="simRange">Slide to open and close the hand</label><input id="simRange" type="range" min="0" max="100" value="0"></div>
+    <button id="stop" class="quiet">End session</button>
+  </section>
+
+  <section class="sheet" id="summary" hidden>
+    <h2 id="sumTitle"></h2>
+    <p id="sumNext"></p>
+    <dl id="stats"></dl>
+    <div id="past"></div>
+    <button id="again">Play another round</button>
+    <button id="copy" class="quiet">Copy summary for the physiotherapist</button>
+    <button id="recal" class="quiet">Back to start</button>
+  </section>
+</main>
+
+<script type="module">
+const CDN = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+const MODEL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
+const ROUND = 10, TRY_MS = 8000, HOLD_MS = 500, CALIB_MS = 3000;
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const median = a => { const s = [...a].sort((x, y) => x - y); return s[s.length >> 1]; };
+const mean = a => a.reduce((s, v) => s + v, 0) / (a.length || 1);
+
+/* ---------- flower ---------- */
+const PETALS = [ // [side, depth, length, width, colour]
+  [-1,1.00,150,34,'#c23467'],[1,1.00,150,34,'#c23467'],[0,0,172,40,'#c23467'],
+  [-1,.68,142,36,'#e2487d'],[1,.68,142,36,'#e2487d'],
+  [-1,.34,122,36,'#f48fb0'],[1,.34,122,36,'#f48fb0'],[0,0,108,34,'#f9b4ca']
+];
+const petalPath = (len, w) => `M0 0 C${-w} ${-len*.25} ${-w} ${-len*.7} 0 ${-len} C${w} ${-len*.7} ${w} ${-len*.25} 0 0Z`;
+const angle = (side, depth, open) => side * depth * (9 + 73 * clamp(open, 0, 1));
+const NS = 'http://www.w3.org/2000/svg';
+function node(parent, tag, attrs) {
+  const el = document.createElementNS(NS, tag);
+  for (const k in attrs) el.setAttribute(k, attrs[k]);
+  parent.appendChild(el);
+  return el;
+}
+const petalEls = PETALS.map(([, , l, w, c]) => node($('flower'), 'path', { d: petalPath(l, w), fill: c, stroke: '#fff', 'stroke-width': 1.5 }));
+node($('flower'), 'ellipse', { cx: 200, cy: 318, rx: 30, ry: 14, fill: '#ffc233' });
+const ghostEls = [0, 1].map(() => node($('ghost'), 'path', { d: petalPath(158, 36), class: 'ghost' }));
+function drawFlower(open) {
+  PETALS.forEach(([s, d], i) => petalEls[i].setAttribute('transform', `translate(200 322) rotate(${angle(s, d, open)})`));
+}
+function drawGhost(target) {
+  ghostEls.forEach((el, i) => {
+    el.style.display = target == null ? 'none' : '';
+    if (target != null) el.setAttribute('transform', `translate(200 322) rotate(${angle(i ? 1 : -1, 1, target)})`);
+  });
+}
+function addBud(i) { // one small flower on the water per finished bloom
+  const g = node($('buds'), 'g', { transform: `translate(${38 + i * 36} ${i % 2 ? 392 : 372})` });
+  const inner = node(g, 'g', { class: 'pop' });
+  for (const a of [-70, -35, 0, 35, 70]) node(inner, 'path', { d: petalPath(19, 7), fill: '#f48fb0', stroke: '#fff', transform: `rotate(${a})` });
+  node(inner, 'circle', { r: 4, fill: '#ffc233' });
+}
+
+/* ---------- picture hand: curl 0 = fist, 1 = open ---------- */
+function makeHand(parent) {
+  const thumb = node(parent, 'path', { class: 'hand', 'stroke-width': 12 });
+  const fingers = [0, 1, 2, 3].map(() => node(parent, 'path', { class: 'hand', 'stroke-width': 11 }));
+  node(parent, 'rect', { x: 30, y: 50, width: 46, height: 40, rx: 17, fill: '#132a4f' });
+  return o => {
+    fingers.forEach((f, i) => {
+      const x = 35.5 + i * 12, len = 8 + o * [34, 42, 40, 29][i], lean = (i - 1.5) * 5 * o;
+      f.setAttribute('d', `M${x} 58 L${x + lean} ${58 - len}`);
+    });
+    thumb.setAttribute('d', `M36 74 L${32 - 22 * o} ${64 - 8 * o}`);
+  };
+}
+const stepHands = [...document.querySelectorAll('[data-curl]')].map(el => ({ draw: makeHand(el), open: +el.dataset.curl }));
+const coachHand = makeHand($('coachHand'));
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- sound and voice ---------- */
+let muted = false, audio;
+function speak(text) {
+  if (muted || !window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-IN'; u.rate = .95;
+  speechSynthesis.speak(u);
+}
+function chime(n) {
+  if (muted || !audio) return;
+  [0, 4, 7].forEach((step, i) => {
+    const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * .09;
+    o.frequency.value = 392 * 2 ** ((step + (n % 5) * 2) / 12);
+    g.gain.setValueAtTime(.15, t);
+    g.gain.exponentialRampToValueAtTime(.001, t + .45);
+    o.connect(g).connect(audio.destination);
+    o.start(t); o.stop(t + .5);
+  });
+}
+function wakeAudio() { audio ??= new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); }
+
+/* ---------- rewards ---------- */
+const PERCHES = [[70,190],[320,200],[120,130],[282,148],[45,115],[190,105],[355,270],[40,255],[235,62],[135,55]];
+function addButterfly(i) {
+  const [x, y] = PERCHES[i % PERCHES.length], colour = ['#e2487d','#ffc233','#7b5cd6','#2b8a57','#f4772e'][i % 5];
+  const g = node($('flies'), 'g', { class: 'fly' });
+  const wings = node(g, 'g', { class: 'wings' });
+  for (const d of ['M0 0C-9 -22 -30 -18 -22 -2C-28 10 -10 18 0 4Z', 'M0 0C9 -22 30 -18 22 -2C28 10 10 18 0 4Z'])
+    node(wings, 'path', { d, fill: colour, stroke: '#fff', 'stroke-width': 1.5 });
+  node(g, 'path', { d: 'M0 -7V11', stroke: '#132a4f', 'stroke-width': 4, 'stroke-linecap': 'round' });
+  g.style.transform = `translate(${i % 2 ? 480 : -80}px,${y + 90}px)`;
+  g.getBoundingClientRect(); // apply the start position before flying in
+  g.style.transform = `translate(${x}px,${y}px)`;
+}
+const raiseSun = n => $('sun').style.transform = `translateY(${-n * 29}px)`;
+function clearPond() { $('buds').replaceChildren(); $('flies').replaceChildren(); raiseSun(0); }
+
+/* ---------- state ---------- */
+let mode = 'camera', phase = 'idle', landmarker, stream;
+let raw = null, shown = 0, cal = { closed: 0, open: 1 };
+let samples = [], phaseStart = 0, lastSeen = 0, holdStart = 0, moveStart = null, lostAt = null;
+let target = .7, limit = .9, attempts = 0, hits = 0, speeds = [], peaks = [], peak = 0, lastSummary = '';
+
+function show(id) { for (const s of ['start', 'play', 'summary']) $(s).hidden = s !== id; }
+function say(title, sub = '') {
+  if ($('say').textContent !== title) { $('say').textContent = title; speak(title); }
+  if ($('sub').textContent !== sub) $('sub').textContent = sub;
+}
+function setPhase(p, now = performance.now()) { phase = p; phaseStart = now; samples = []; holdStart = 0; }
+
+/* ---------- camera ---------- */
+async function startCamera() {
+  $('startCam').disabled = true;
+  $('startCam').textContent = 'Loading hand tracking…';
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 640, height: 480 }, audio: false });
+    $('video').srcObject = stream;
+    await $('video').play();
+    if (!landmarker) {
+      const { HandLandmarker, FilesetResolver } = await import(CDN + '/vision_bundle.mjs');
+      const files = await FilesetResolver.forVisionTasks(CDN + '/wasm');
+      const make = delegate => HandLandmarker.createFromOptions(files, { baseOptions: { modelAssetPath: MODEL, delegate }, runningMode: 'VIDEO', numHands: 1 });
+      landmarker = await make('GPU').catch(() => make('CPU'));
+    }
+    mode = 'camera';
+    $('cam').hidden = false;
+    $('sim').hidden = true;
+    $('tag').textContent = '';
+    begin();
+  } catch (e) {
+    stopCamera();
+    $('note').textContent = e.name === 'NotAllowedError'
+      ? 'Camera access is blocked. Allow it in your browser settings, then tap Start again.'
+      : 'Hand tracking could not start. Check your connection and open this page over https, or try it without a camera.';
+  } finally {
+    $('startCam').disabled = false;
+    $('startCam').textContent = 'Start with camera';
+  }
+}
+function stopCamera() { stream?.getTracks().forEach(t => t.stop()); stream = null; $('cam').hidden = true; }
+
+// Openness: average wrist-to-fingertip distance, relative to palm length.
+function openness(p) {
+  const d = (a, b) => Math.hypot(p[a].x - p[b].x, p[a].y - p[b].y, p[a].z - p[b].z);
+  return mean([8, 12, 16, 20].map(i => d(0, i))) / d(0, 9);
+}
+let lastVideoTime = -1;
+function readHand(now) {
+  const v = $('video');
+  if (!stream || v.readyState < 2 || v.currentTime === lastVideoTime) return;
+  lastVideoTime = v.currentTime;
+  const res = landmarker.detectForVideo(v, now);
+  const c = $('dots'), g = c.getContext('2d');
+  c.width = v.videoWidth; c.height = v.videoHeight;
+  if (!res.landmarks.length) { raw = null; return; }
+  raw = openness(res.worldLandmarks[0]);
+  lastSeen = now;
+  g.fillStyle = '#ffc233';
+  for (const p of res.landmarks[0]) { g.beginPath(); g.arc(p.x * c.width, p.y * c.height, 9, 0, 7); g.fill(); }
+}
+
+/* ---------- session ---------- */
+function begin() {
+  limit = +$('limit').value / 100;
+  target = Math.min(.7, limit);
+  show('play');
+  clearPond();
+  if (mode === 'camera') { setPhase('calClosed'); drawGhost(null); $('mark').hidden = true; }
+  else { cal = { closed: 0, open: 1 }; startRound(); }
+}
+function startRound() {
+  attempts = hits = 0; speeds = []; peaks = []; lostAt = null;
+  clearPond();
+  $('mark').hidden = false;
+  show('play');
+  setPhase('close');
+}
+
+function calibrate(now) {
+  const closing = phase === 'calClosed';
+  const t = now - phaseStart;
+  say(closing ? 'First, make a fist' : 'Now open your hand wide',
+      t < 1200 ? (closing ? 'Setup 1 of 2. Palm facing the camera.' : 'Setup 2 of 2. Only as far as feels comfortable.') : `Hold it there… ${Math.max(1, Math.ceil((CALIB_MS - t) / 1000))}`);
+  if (raw != null && t > 1200) samples.push(raw);
+  if (t < CALIB_MS) return;
+  if (samples.length < 10) return setPhase(phase, now);
+  if (closing) { cal.closed = median(samples); return setPhase('calOpen', now); }
+  cal.open = median(samples);
+  if (cal.open - cal.closed < .15) return setPhase('calClosed', now); // too little difference to play with
+  startRound();
+}
+
+function play(now, value) {
+  if (mode === 'camera' && now - lastSeen > 600) {
+    lostAt ??= now;
+    return say('Show me your hand', 'Hold it in front of the camera. The game is paused.');
+  }
+  if (lostAt != null) { phaseStart += now - lostAt; lostAt = null; holdStart = 0; moveStart = null; }
+
+  const closedZone = target * .35;
+  if (phase === 'close') {
+    say('Make a fist', attempts ? `${hits} bloomed so far` : 'This closes the lotus.');
+    if (value <= closedZone) { setPhase('open', now); peak = 0; moveStart = null; }
+  } else if (phase === 'open') {
+    say('Open your hand wide!', holdStart ? 'Hold it there…' : `Reach the dotted petals. Try ${attempts + 1} of ${ROUND}`);
+    peak = Math.max(peak, value);
+    if (moveStart == null && value > closedZone + .05) moveStart = { t: now, v: value };
+    if (value >= target) {
+      holdStart ||= now;
+      if (now - holdStart >= HOLD_MS) finishTry(true, now);
+    } else holdStart = 0;
+    if (phase === 'open' && now - phaseStart > TRY_MS) finishTry(false, now);
+  } else if (phase === 'cheer') {
+    if (now - phaseStart > 1600) attempts >= ROUND ? finishRound() : setPhase('close', now);
+  }
+}
+function finishTry(success, now) {
+  attempts++;
+  peaks.push(peak);
+  if (success) {
+    addButterfly(hits); chime(hits); addBud(hits++); raiseSun(hits);
+    const seconds = (holdStart - (moveStart?.t ?? phaseStart)) / 1000;
+    if (moveStart && target - moveStart.v > .1 && seconds > .15) speeds.push(Math.max(0, target - moveStart.v) * 100 / seconds);
+    say('It bloomed!', hits === 1 ? 'A butterfly came to see.' : `${hits} butterflies are here.`);
+  } else say('Good try', 'Rest a moment.');
+  setPhase('cheer', now);
+}
+
+/* ---------- summary and adaptation ---------- */
+const HISTORY = 'rehamotion.bloom';
+const readHistory = () => { try { return JSON.parse(localStorage.getItem(HISTORY)) || []; } catch { return []; } };
+
+function finishRound() {
+  if (!attempts) return reset();
+  setPhase('done');
+  const used = target, full = attempts === ROUND;
+  if (full && hits >= 8) target = Math.min(limit, target + .1);
+  else if (full && hits <= 4) target = Math.max(.3, target - .1);
+  const pct = v => Math.round(v * 100) + '%';
+  const tired = speeds.length >= 6 && mean(speeds.slice(-3)) < mean(speeds.slice(0, 3)) * .6;
+  const speed = speeds.length ? Math.round(mean(speeds)) + '% per second' : 'Not measured';
+  const next = !full ? 'Round ended early, so the target stays the same.'
+    : target > used ? `Next target goes up to ${pct(target)}.`
+    : target < used ? `Next target eases to ${pct(target)}.`
+    : hits >= 8 ? `Target stays at ${pct(target)}, the therapist's limit.`
+    : `Target stays at ${pct(target)}.`;
+  const rows = [['Flowers bloomed', `${hits} of ${attempts}`], ['Target this round', pct(used)],
+    ['Widest opening', pct(Math.max(...peaks))], ['Opening speed', speed]];
+
+  $('sumTitle').textContent = `${hits} ${hits === 1 ? 'flower' : 'flowers'} bloomed`;
+  $('sumNext').textContent = next + (tired ? ' Movements slowed down, so take a break first.' : '');
+  $('stats').replaceChildren(...rows.flatMap(([k, v]) => {
+    const dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = k; dd.textContent = v; return [dt, dd];
+  }));
+  lastSummary = `RehaMotion Bloom, ${new Date().toLocaleString()}\n` + rows.map(r => r.join(': ')).join('\n') +
+    `\n${next}\nPercentages are relative to the range measured at calibration. Camera estimates, not clinical measurements.` +
+    (mode === 'touch' ? '\nTouch demo: no real hand was measured.' : '');
+
+  $('past').replaceChildren();
+  if (mode === 'camera') {
+    // Raw openness ratio is comparable between sessions; percentages of calibration are not.
+    const history = [...readHistory(), { at: Date.now(), hits, attempts, range: +(cal.open - cal.closed).toFixed(2) }].slice(-5);
+    try { localStorage.setItem(HISTORY, JSON.stringify(history)); } catch {}
+    $('past').innerHTML = '<h3>Recent rounds on this phone</h3><table><tr><th>When</th><th>Flowers</th><th>Hand range</th></tr>' +
+      history.slice().reverse().map(h => `<tr><td>${new Date(h.at).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</td><td>${+h.hits}/${+h.attempts}</td><td>${(+h.range).toFixed(2)}</td></tr>`).join('') +
+      '</table><p class="small">Hand range is fingertip travel compared with palm length.</p>';
+  }
+  drawGhost(null);
+  speak(hits ? `Well done! ${$('sumTitle').textContent}` : 'Good try!');
+  show('summary');
+}
+function reset() {
+  phase = 'idle'; stopCamera(); drawGhost(null); clearPond();
+  window.speechSynthesis?.cancel();
+  show('start');
+}
+
+/* ---------- loop ---------- */
+function frame(now) {
+  requestAnimationFrame(frame);
+  // demo hands: each step shows its own pose, gently moving toward it
+  const beat = still ? 1 : clamp(Math.sin(now / 550) * 1.6 + .5, 0, 1);
+  stepHands.forEach(h => h.draw(h.open ? beat : 1 - beat));
+  const wantOpen = phase === 'calOpen' || phase === 'open' || phase === 'cheer';
+  coachHand(holdStart || phase === 'cheer' ? 1 : wantOpen ? .4 + .6 * beat : .6 * (1 - beat));
+  const held = holdStart ? clamp((now - holdStart) / HOLD_MS, 0, 1) : phase.startsWith('cal') ? clamp((now - phaseStart - 1200) / (CALIB_MS - 1200), 0, 1) : phase === 'cheer' ? 1 : 0;
+  $('hold').style.strokeDashoffset = 100 - held * 100;
+  if (mode === 'camera' && phase !== 'idle') readHand(now);
+  if (phase === 'idle') return drawFlower(.55 + .2 * (matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : Math.sin(now / 1400)));
+
+  const calibrating = phase.startsWith('cal');
+  let value = null;
+  if (mode === 'touch') value = $('simRange').value / 100;
+  else if (raw != null) value = calibrating ? clamp((raw - 1) / .9, 0, 1) : clamp((raw - cal.closed) / (cal.open - cal.closed), 0, 1.2);
+  if (value != null) shown += (value - shown) * .25;
+  drawFlower(shown);
+  $('fill').style.width = clamp(shown, 0, 1) * 100 + '%';
+
+  if (phase === 'done') return;
+  if (calibrating) return calibrate(now);
+  drawGhost(target);
+  $('mark').style.left = target * 100 + '%';
+  play(now, shown);
+}
+
+$('limit').oninput = e => $('limitOut').textContent = e.target.value;
+$('startCam').onclick = () => { wakeAudio(); speak('Get ready'); startCamera(); };
+$('mute').onclick = () => {
+  muted = !muted;
+  $('mute').textContent = muted ? 'Sound off' : 'Sound on';
+  $('mute').setAttribute('aria-pressed', muted);
+  if (muted) window.speechSynthesis?.cancel();
+};
+$('startTouch').onclick = () => {
+  wakeAudio();
+  mode = 'touch'; $('simRange').value = 0; shown = 0;
+  $('sim').hidden = false; $('cam').hidden = true;
+  $('tag').textContent = 'Touch demo, no camera';
+  begin();
+};
+$('stop').onclick = () => phase.startsWith('cal') ? reset() : finishRound();
+$('again').onclick = () => { wakeAudio(); startRound(); };
+$('recal').onclick = reset;
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(lastSummary); $('copy').textContent = 'Summary copied'; }
+  catch { $('copy').textContent = 'Could not copy. Take a screenshot instead.'; }
+  setTimeout(() => $('copy').textContent = 'Copy summary for the physiotherapist', 2500);
+};
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
